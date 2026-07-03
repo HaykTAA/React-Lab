@@ -36,7 +36,10 @@ import {UseMemoCode} from "../Components/Lessons/useMemo+useCallBack/useMemo/Use
 import UseMemo from "../Components/Lessons/useMemo+useCallBack/useMemo/UseMemo.jsx";
 import {UseCallBackCode} from "../Components/Lessons/useMemo+useCallBack/useCallBack/UseCallBackCode.js";
 import UseCallBack from "../Components/Lessons/useMemo+useCallBack/useCallBack/UseCallBack.jsx";
-
+import {MapCode} from "../Components/Lessons/worldMap/MapCode.js";
+import Map from "../Components/Lessons/worldMap/Map.jsx";
+import IntersectionObserver from "../Components/Lessons/intersectionObserver/IntersectionObserver.jsx";
+import {IntersectionObserverCode} from "../Components/Lessons/intersectionObserver/IntersectionObserverCode.js";
 const TopicModal = () => {
     const navigate = useNavigate();
     const {topic} = useParams();
@@ -116,6 +119,14 @@ const TopicModal = () => {
         useCallback:{
             component: <UseCallBack/>,
             code: UseCallBackCode,
+        },
+        worldMap:{
+            component: <Map/>,
+            code: MapCode,
+        },
+        intersectionObserver:{
+            component: <IntersectionObserver/>,
+            code: IntersectionObserverCode,
         }
     }
 

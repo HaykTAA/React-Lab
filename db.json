@@ -110,6 +110,16 @@
       "id": "17",
       "name": "useCallback",
       "project": "to do list"
+    },
+    {
+      "id": "18",
+      "name": "worldMap",
+      "project": "world map by LeafLet"
+    },
+    {
+      "id": "19",
+      "name": "intersectionObserver",
+      "project": "there is no project"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
