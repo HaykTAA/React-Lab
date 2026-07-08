@@ -9,7 +9,8 @@ import {initReactI18next} from "react-i18next";
 import I18NextHttpBackend from "i18next-http-backend";
 import SleepProvider from "./Components/Lessons/context/Context.jsx";
 import {Provider} from "react-redux";
-import store from "./Components/Lessons/redux/store.js";
+import storeLesson from "./Components/Lessons/redux/store.js";
+import store from "./redux /store.js";
 i18next
     .use(initReactI18next)
     .use(I18nextBrowserLanguageDetector)
@@ -25,12 +26,14 @@ i18next
 
 createRoot(document.getElementById('root')).render(
   <Provider store={store}>
-      <StrictMode>
-          <BrowserRouter>
-              <SleepProvider>
-                  <App/>
-              </SleepProvider>
-          </BrowserRouter>
-      </StrictMode>,
+      <Provider store={storeLesson}>
+          <StrictMode>
+              <BrowserRouter>
+                  <SleepProvider>
+                      <App/>
+                  </SleepProvider>
+              </BrowserRouter>
+          </StrictMode>,
+      </Provider>
   </Provider>
 )

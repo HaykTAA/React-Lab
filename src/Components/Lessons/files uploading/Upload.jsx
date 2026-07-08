@@ -5,7 +5,7 @@ const Upload = () => {
     return (
         <div>
             <div>
-                <FileUploading/>
+                <FileUploading />
             </div>
         </div>
     );
