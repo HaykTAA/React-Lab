@@ -1,37 +1,42 @@
-import {FaLess} from "react-icons/fa6";
+import {FaLess, FaBars, FaXmark} from "react-icons/fa6";
 import Button from "../ui/Button.jsx";
 import {useNavigate} from "react-router-dom";
 import {FIRST_PAGE, HOME_PAGE} from "../../pages/routes.jsx";
 import {CgProfile} from "react-icons/cg";
 import i18next from "i18next";
 import {useState, useEffect} from "react";
-import Modal from "../ui/Modal.jsx";
-import DropDown from "../ui/DropDown.jsx";
+import ThemeToggle from "../ui/ThemeToggle.jsx";
 import axios from "axios";
+import Accordion from "../ui/Accordion.jsx";
+import {useTheme} from "../context/ThemeContext.jsx";
+import {useTranslation} from "react-i18next";
+
+const languages = [
+    {
+        id: "en",
+        language: "en",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh7RZavzRPhYqeh3V3x0yOuNj9KU5cVb8z6g&s"
+    },
+    {
+        id: "am",
+        language: "am",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_Armenia.svg/330px-Flag_of_Armenia.svg.png"
+    },
+    {
+        id: "ru",
+        language: "ru",
+        img: "https://upload.wikimedia.org/wikipedia/en/thumb/f/f3/Flag_of_Russia.svg/330px-Flag_of_Russia.svg.png"
+    },
+];
 
 const Header = () => {
-    const languages = [
-        {
-            id: Math.random(),
-            language: "en",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh7RZavzRPhYqeh3V3x0yOuNj9KU5cVb8z6g&s"
-        },
-        {
-            id: Math.random(),
-            language: "am",
-            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_Armenia.svg/330px-Flag_of_Armenia.svg.png"
-        },
-        {
-            id: Math.random(),
-            language: "ru",
-            img: "https://upload.wikimedia.org/wikipedia/en/thumb/f/f3/Flag_of_Russia.svg/330px-Flag_of_Russia.svg.png"
-        },
-    ]
     const [currentUser, setCurrentUser] = useState(null)
-    const [users, setUsers] = useState(null)
+    const [isBarsOpen, setIsBarsOpen] = useState(false)
     const navigate = useNavigate()
-    const [isAddTopicModalOpen, setIsAddTopicModalOpen] = useState(false);
-    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const {isLight} = useTheme();
+    const {t} = useTranslation();
+
+    const borderColor = isLight ? "border-gray-600" : "border-gray-400";
 
     const limit = () => {
         navigate(currentUser ? HOME_PAGE : FIRST_PAGE);
@@ -43,14 +48,8 @@ const Header = () => {
         setCurrentUser(isEmpty ? null : res.data);
     }
 
-    const getUsers = async () => {
-        const res = await axios.get("http://localhost:3000/users");
-        setUsers(res.data);
-    }
-
     useEffect(() => {
         getCurrentUser();
-        getUsers();
         const interval = setInterval(getCurrentUser, 500);
         return () => clearInterval(interval);
     }, []);
@@ -64,7 +63,6 @@ const Header = () => {
                 password: null
             });
             setCurrentUser(null);
-            setIsDropdownOpen(false);
             navigate(FIRST_PAGE);
         } catch (err) {
             console.error("Logout failed:", err);
@@ -79,10 +77,9 @@ const Header = () => {
                 id: null,
                 username: null,
                 email: null,
-                password: null
+                password: null,
             });
             setCurrentUser(null);
-            setIsDropdownOpen(false);
             navigate(FIRST_PAGE);
         } catch (err) {
             console.error("Account deletion failed:", err);
@@ -90,67 +87,116 @@ const Header = () => {
     };
 
     return (
-        <div className="h-15 w-full flex justify-between items-center gap-6 px-78">
-            <span
-                className="flex text-white"
-                onClick={limit}
-            >
+        <div className={`${!currentUser ? "px-40": "" } h-15 flex justify-between items-center mx-[4%]`}>
+            {/* LOGO */}
+            <span className="flex cursor-pointer" onClick={limit}>
                 <h1 className="text-5xl text-cyan-400 font-bold">
                     Limit
                 </h1>
-                <FaLess color="black" size={38}/>
+                <FaLess className={isLight ? "text-black" : "text-white"} size={38}/>
             </span>
-            <div>
-                {currentUser && (
-                    <div className="flex gap-5">
-                        <div className="flex gap-2 items-center" onClick={() => setIsDropdownOpen(true)}>
-                            <CgProfile className="size-6"/>
-                            <div className="text-xl capitalize">
-                                {currentUser.username}
+
+            {/* BURGER */}
+            <button onClick={() => setIsBarsOpen(true)}>
+                <FaBars size={30}/>
+            </button>
+
+            {/* НЕВИДИМЫЙ СЛОЙ: клик мимо меню закрывает его */}
+            <div
+                onClick={() => setIsBarsOpen(false)}
+                className={`fixed inset-0 z-40 ${isBarsOpen ? "" : "pointer-events-none"}`}
+            />
+
+            {/* ПАНЕЛЬ */}
+            <div
+                className={`${isLight ? "bg-white text-black" : "bg-gray-900 text-white"}
+                    flex flex-col gap-5 fixed top-0 right-0 h-full w-80 z-50 p-6
+                    border-l ${borderColor} shadow-2xl
+                    transition-transform duration-300
+                    ${isBarsOpen ? "translate-x-0" : "translate-x-full"}`}
+            >
+                <button onClick={() => setIsBarsOpen(false)}>
+                    <FaXmark size={28}/>
+                </button>
+
+                <div className="flex flex-col gap-5 px-2">
+                    <Accordion className={`border p-1.5 ${borderColor}`} title={t("faq_title")}>
+                        <div className={`flex flex-col border p-1.5 gap-3 ${borderColor}`}>
+                            <Accordion title={t("faq_q1")}>
+                                <p>{t("faq_a1")}</p>
+                            </Accordion>
+                            <Accordion title={t("faq_q2")}>
+                                <p>{t("faq_a2")}</p>
+                            </Accordion>
+                            <Accordion title={t("faq_q3")}>
+                                <p>{t("faq_a3")}</p>
+                            </Accordion>
+                        </div>
+                    </Accordion>
+
+                    {/* PROFILE */}
+                    {currentUser && (
+                        <Accordion
+                            className={`border p-1.5 ${borderColor}`}
+                            title={
+                                <span className="flex gap-2 items-center capitalize text-xl">
+                                    <CgProfile className="size-6"/>
+                                    {currentUser.username}
+                                </span>
+                            }
+                        >
+                            <div className="flex gap-3">
+                                <Button
+                                    className="font-bold"
+                                    onClick={() => {
+                                        handleLogOut();
+                                        setIsBarsOpen(false);
+                                    }}
+                                >
+                                    Logout
+                                </Button>
+                                <Button
+                                    className="font-bold"
+                                    onClick={() => {
+                                        handleDelete();
+                                        setIsBarsOpen(false);
+                                    }}
+                                >
+                                    Delete
+                                </Button>
                             </div>
-                        </div>
+                        </Accordion>
+                    )}
+
+                    {/* LANGUAGES */}
+                    <div className="flex w-full justify-between">
+                        {languages.map(el => (
+                            <div
+                                className="border w-10 h-10 rounded-3xl cursor-pointer"
+                                key={el.id}
+                                onClick={() => i18next.changeLanguage(el.language)}
+                            >
+                                <img
+                                    className="h-10 w-10 rounded-full"
+                                    src={el.img}
+                                    alt={el.language}
+                                />
+                            </div>
+                        ))}
                     </div>
-                )}
-                {isDropdownOpen && currentUser && (
-                    <DropDown
-                        className="top-15 left-212.5 w-25 h-35 border flex justify-center items-center border-black bg-white"
-                        setVisible={setIsDropdownOpen}
-                    >
-                        <div className="flex flex-col gap-3">
-                            <Button onClick={handleLogOut} className={"font-bold"}>
-                                Logout
-                            </Button>
-                            <Button onClick={handleDelete} className={"font-bold"}>
-                                Delete
-                            </Button>
-                        </div>
-                    </DropDown>
-                )}
+
+                    {/* CONTACT */}
+                    <div>
+                        <h1 className="font-bold text-xl">contact us</h1>
+                        <pre>
+                            sm.example@gmail.com <br/>
+                            +64833542245244545488
+                        </pre>
+                    </div>
+
+                    <ThemeToggle/>
+                </div>
             </div>
-            {currentUser ?
-                <Button
-                    className={"bg-black text-white rounded-lg px-5 py-4 text-l font-bold"}
-                    children={`+ Add Topic`}
-                    onClick={() => setIsAddTopicModalOpen(true)}
-                />
-                :
-                languages.map(el => (
-                    <div
-                        className='border rounded-3xl cursor-pointer'
-                        key={el.id}
-                        onClick={() => i18next.changeLanguage(el.language)}
-                    >
-                        <img
-                            className="h-10 w-10 rounded-full"
-                            src={el.img}
-                            alt={el.language}
-                        />
-                    </div>
-                ))
-            }
-            {isAddTopicModalOpen && (
-                <Modal setVisible={setIsAddTopicModalOpen}/>
-            )}
         </div>
     );
 };

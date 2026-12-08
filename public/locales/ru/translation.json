@@ -1,5 +1,15 @@
 {
-  "The best way to lear React" : "Лучший способ изучить React",
+  "Learn on Real Projects" : "Учись на реальных проектах",
+  "Learn React by doing" : "Учи React на практике",
+  "Build real projects" : "Создавай реальные проекты",
   "GET STARTED" : "НАЧАТЬ",
-  "I ALREADY HAVE AN ACCOUNT" : "У МЕНЯ УЖЕ ЕСТЬ АККАУНТ"
+  "I ALREADY HAVE AN ACCOUNT" : "У МЕНЯ УЖЕ ЕСТЬ АККАУНТ",
+  "faq_title": "FAQ",
+  "faq_q1": "Для чего сделан этот сайт?",
+  "faq_a1": "Он помогает изучать React шаг за шагом: темы и небольшие проекты.",
+  "faq_q2": "Как удалить аккаунт?",
+  "faq_a2": "Открой профиль и нажми Delete.",
+  "faq_q3": "Что здесь можно изучить?",
+  "faq_a3": "Основные темы React: props, useState, useEffect, Redux, роутинг и другие, к каждой есть мини-проект."
+
 }

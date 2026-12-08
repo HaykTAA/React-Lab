@@ -1,5 +1,15 @@
 {
-  "The best way to lear React" : "The best way to lear React",
+  "Learn on Real Projects" : "Learn on Real Projects",
+  "Learn React by doing" : "Learn React by doing",
+  "Build real projects" : "Build real projects",
   "GET STARTED" : "GET STARTED",
-  "I ALREADY HAVE AN ACCOUNT" : "I ALREADY HAVE AN ACCOUNT"
+  "I ALREADY HAVE AN ACCOUNT" : "I ALREADY HAVE AN ACCOUNT",
+  "faq_title": "FAQ",
+  "faq_q1": "What is this site for?",
+  "faq_a1": "It helps you learn React step by step, with topics and small projects.",
+  "faq_q2": "How do I delete my account?",
+  "faq_a2": "Open your profile and press Delete.",
+  "faq_q3": "What can I learn here?",
+  "faq_a3": "Core React topics: props, useState, useEffect, Redux, routing and more, each with a mini project."
+
 }

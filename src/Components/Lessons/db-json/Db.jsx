@@ -24,7 +24,7 @@ const Db = () => {
     }
     const deleteApp = async (id) => {
         try{
-            const response = axios.delete(`http://localhost:3000/apps/${id}`)
+            const response = await axios.delete(`http://localhost:3000/apps/${id}`)
             setApps(apps.filter(app => app.id !== id))
         }catch(err){
             console.error(err)

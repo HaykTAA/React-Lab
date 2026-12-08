@@ -1,5 +1,14 @@
 {
-  "The best way to lear React" : "React սովորելու լավագույն միջոցը",
+  "Learn on Real Projects" : "Սովորիր իրական նախագծերով",
+  "Learn React by doing" : "Սովորիր React-ը գործնականում",
+  "Build real projects" : "Ստեղծիր իրական նախագծեր",
   "GET STARTED" : "ՍԿՍԵԼ",
-  "I ALREADY HAVE AN ACCOUNT" : "Ես արդեն հաշիվ ունեմ"
+  "I ALREADY HAVE AN ACCOUNT" : "Ես արդեն հաշիվ ունեմ",
+  "faq_title": "Հաճախ տրվող հարցեր",
+  "faq_q1": "Ինչի՞ համար է այս կայքը",
+  "faq_a1": "Այն օգնում է քայլ առ քայլ սովորել React-ը՝ թեմաներով և փոքր նախագծերով։",
+  "faq_q2": "Ինչպե՞ս ջնջել հաշիվը",
+  "faq_a2": "Բացեք պրոֆիլը և սեղմեք Delete։",
+  "faq_q3": "Ի՞նչ կարող եմ սովորել այստեղ",
+  "faq_a3": "React-ի հիմնական թեմաները՝ props, useState, useEffect, Redux, routing և այլն, յուրաքանչյուրը՝ մինի նախագծով։"
 }

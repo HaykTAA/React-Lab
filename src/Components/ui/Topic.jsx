@@ -1,35 +1,31 @@
 import {useState} from "react";
-
+import { useTheme } from "../context/ThemeContext.jsx";
 function Topic({ onStart, name, project }) {
     const [open, setOpen] = useState(false);
-
-    const getStatus =async () =>{
-
-    }
+    const { isLight } = useTheme();
 
     return (
         <div
-            className="w-full max-w-3xl mx-auto bg-cyan-950 border border-gray-700 rounded-2xl shadow-lg p-6 space-y-5">
-
+            className={`${
+                isLight
+                    ? "bg-white text-black border-gray-300"
+                    : "bg-gray-900 text-white border-gray-700"
+            } w-full max-w-3xl mx-auto border rounded-2xl shadow-lg p-6 space-y-5`}
+        >
             <div className="flex items-center justify-between">
-                <h2 className="text-3xl font-bold text-white">{name}</h2>
-                <span className="text-gray-400 text-xl font-semibold">
-                      {open ? "Finished" : "haven't done yet"}
-                </span>
+                <h2 className="text-3xl font-bold">{name}</h2>
             </div>
 
-            <div className="border-t border-gray-600"></div>
+            <div className={`border-t ${isLight ? "border-gray-300" : "border-gray-600"}`}></div>
 
-            <div>
-                <p className="text-gray-300 text-lg">
-                    Mini Project: <span className="font-semibold text-white">{project}</span>
-                </p>
-            </div>
+            <p className={`text-lg ${isLight ? "text-gray-600" : "text-gray-300"}`}>
+                Mini Project: <span className="font-semibold">{project}</span>
+            </p>
 
             <button
-                className="w-full bg-blue-700 hover:bg-blue-600 transition text-white text-xl font-semibold py-3 rounded-xl shadow-md"
+                className="w-full bg-blue-700 hover:bg-blue-600 transition text-xl font-semibold py-3 rounded-xl shadow-md text-white"
                 onClick={() => {
-                    onStart()
+                    onStart();
                     setOpen(true);
                 }}
             >
@@ -38,5 +34,4 @@ function Topic({ onStart, name, project }) {
         </div>
     );
 }
-
 export default Topic;

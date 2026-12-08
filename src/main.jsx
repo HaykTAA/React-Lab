@@ -1,5 +1,5 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import {StrictMode} from 'react'
+import {createRoot} from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import {BrowserRouter} from "react-router-dom"
@@ -10,13 +10,15 @@ import I18NextHttpBackend from "i18next-http-backend";
 import SleepProvider from "./Components/Lessons/context/Context.jsx";
 import {Provider} from "react-redux";
 import storeLesson from "./Components/Lessons/redux/store.js";
-import store from "./redux /store.js";
+import store from "./redux/store.js";
+import {ThemeProvider} from "./Components/context/ThemeContext.jsx";
+
 i18next
     .use(initReactI18next)
     .use(I18nextBrowserLanguageDetector)
     .use(I18NextHttpBackend)
     .init({
-        supportedLngs: ['en', 'am', 'ru',"hy","eng","rus"],
+        supportedLngs: ['en', 'am', 'ru', "hy", "eng", "rus"],
         fallbackLng: 'en',
         backend: {
             loadPath: "/locales/{{lng}}/translation.json"
@@ -25,15 +27,17 @@ i18next
 
 
 createRoot(document.getElementById('root')).render(
-  <Provider store={store}>
-      <Provider store={storeLesson}>
-          <StrictMode>
-              <BrowserRouter>
-                  <SleepProvider>
-                      <App/>
-                  </SleepProvider>
-              </BrowserRouter>
-          </StrictMode>,
-      </Provider>
-  </Provider>
+    <ThemeProvider>
+        <Provider store={store}>
+            <Provider store={storeLesson}>
+                <StrictMode>
+                    <BrowserRouter>
+                        <SleepProvider>
+                            <App/>
+                        </SleepProvider>
+                    </BrowserRouter>
+                </StrictMode>,
+            </Provider>
+        </Provider>
+    </ThemeProvider>
 )
